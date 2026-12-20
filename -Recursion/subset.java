@@ -74,4 +74,63 @@ public class Main
 // - This is important because later subset changes during backtracking.
 
 
-if only ans.add(subset)---> then it print [][][][][][] empty arraylist
+//if only ans.add(subset)---> then it print [][][][][][] empty arraylist
+
+
+ generate all subset T.C-->2^n each iteam 2 possibility either take or not
+S.C--->0(n)--->largest branch of tree
+
+
+78 subset problem acciojob
+target subset sum acciojob --->order mae problem
+
+    public static ArrayList<ArrayList<Integer>> findSubsets(int i,int[] arr, int tar,int sum,ArrayList<Integer> subset) {
+        if(i>=arr.length || sum> tar){
+            return;
+        }
+        if(sum==tar){
+            return;
+        }
+        //take
+        subsets.add(arr[i]);
+        findSubsets(i+1,arr,tar,sum+arr[i],subset);
+        subsets.remove(subsets.size()-1);
+
+        //not take
+        findSubsets(i+1,arr,tar,sum,subset);
+      
+        
+    }
+
+
+
+494 Target Sum Leetcode
+class Solution {
+
+    static int sum(int i,int[]nums,int sum,int target){
+        if(i==nums.length && sum==target){
+            return 1;
+        }
+        if(i==nums.length){
+            return 0;
+        }
+        
+        return sum(i+1,nums,sum+(nums[i]),target)+sum(i+1,nums,sum-(nums[i]),target);
+    }
+    public int findTargetSumWays(int[] nums, int target) {
+        return sum(0,nums,0,target);
+    }
+}
+Example 1:
+
+Input:
+int[] nums = new int[]{1, 1, 1, 1, 1};
+int target = 3;
+
+Output: 5
+Explanation: There are 5 ways to assign symbols to make the sum of nums be target 3.
+-1 + 1 + 1 + 1 + 1 = 3
++1 - 1 + 1 + 1 + 1 = 3
++1 + 1 - 1 + 1 + 1 = 3
++1 + 1 + 1 - 1 + 1 = 3
++1 + 1 + 1 + 1 - 1 = 3
