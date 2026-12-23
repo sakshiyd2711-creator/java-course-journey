@@ -134,3 +134,37 @@ Explanation: There are 5 ways to assign symbols to make the sum of nums be targe
 +1 + 1 - 1 + 1 + 1 = 3
 +1 + 1 + 1 - 1 + 1 = 3
 +1 + 1 + 1 + 1 - 1 = 3
+
+
+	416 partition equal subset sum-->leetcode
+class Solution {
+    static boolean subsetsum(int i,int[] nums,int target,int sum){
+        if(sum==target){
+            return true;
+        }
+        if(i==nums.length){
+            return false;
+        }
+
+        return subsetsum(i+1,nums,target,sum) ||subsetsum(i+1,nums,target,sum+nums[i]);//any one of pair then true
+    }
+    public boolean canPartition(int[] nums) {
+        int sum=0;
+        for(int i=0;i<nums.length;i++){
+            sum+=nums[i];
+        }
+
+        if(sum%2==1){//1, 2, 3, 5 if sum=11 odd 11/2 5.5 not ble to divide in 2 bz integer
+            return false;
+        }
+
+        return subsetsum(0,nums,sum/2,0);
+        
+    }
+}
+//T.C-->2^n
+
+
+
+
+
